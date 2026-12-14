@@ -32,6 +32,10 @@ def validated(text):
         raise ValueError("entry must not be only white space")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be a single sentence")
+    if "?" in text or "!" in text:
+        raise ValueError("entry must not contain a second sentence")
+    if text != text.strip():
+        raise ValueError("entry must not have surrounding white space")
     return text
 
 
